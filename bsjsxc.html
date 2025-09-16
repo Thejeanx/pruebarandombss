@@ -1,0 +1,405 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blood Strike Skills Assessment</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #1a1a2e;
+            --secondary: #16213e;
+            --accent: #e94560;
+            --text: #f1f1f1;
+            --card-bg: #0f3460;
+            --success: #4cc9f0;
+            --dark-bg: #0d1930;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, var(--primary), var(--secondary), var(--dark-bg));
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+        }
+        
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        .container {
+            max-width: 700px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(12px);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .container::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            transform: rotate(0deg);
+            z-index: -1;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            position: relative;
+        }
+        
+        .logo {
+            font-size: 40px;
+            margin-bottom: 15px;
+            color: var(--accent);
+            text-shadow: 0 0 10px rgba(233, 69, 96, 0.7);
+        }
+        
+        h1 {
+            font-size: 32px;
+            margin-bottom: 15px;
+            background: linear-gradient(45deg, var(--success), var(--accent));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+        
+        .subtitle {
+            font-size: 18px;
+            opacity: 0.9;
+            margin-bottom: 10px;
+            line-height: 1.5;
+        }
+        
+        .instruction {
+            background: rgba(233, 69, 96, 0.2);
+            padding: 12px 20px;
+            border-radius: 10px;
+            margin: 25px 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            border-left: 4px solid var(--accent);
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(233, 69, 96, 0.4); }
+            70% { box-shadow: 0 0 0 10px rgba(233, 69, 96, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(233, 69, 96, 0); }
+        }
+        
+        .instruction i {
+            color: var(--accent);
+        }
+        
+        .question-card {
+            background: var(--card-bg);
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .question-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--success), var(--accent));
+        }
+        
+        .question-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.4);
+        }
+        
+        .question {
+            font-size: 22px;
+            font-weight: 600;
+            margin-bottom: 25px;
+            text-align: center;
+            line-height: 1.4;
+        }
+        
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .option {
+            background: linear-gradient(145deg, rgba(15, 52, 96, 0.8), rgba(15, 52, 96, 0.5));
+            border: none;
+            border-radius: 12px;
+            padding: 18px 25px;
+            color: var(--text);
+            font-size: 18px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: left;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+        
+        .option:hover {
+            transform: translateX(10px);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        .option i {
+            font-size: 20px;
+            transition: transform 0.3s ease;
+        }
+        
+        .option:hover i {
+            transform: scale(1.2);
+        }
+        
+        .yes-option {
+            border-left: 4px solid var(--success);
+        }
+        
+        .no-option {
+            border-left: 4px solid var(--accent);
+        }
+        
+        .hidden-text {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease;
+            background: rgba(0, 0, 0, 0.25);
+            border-radius: 10px;
+            margin-top: 15px;
+            padding: 0 20px;
+        }
+        
+        .hidden-text p {
+            padding: 20px 0;
+            font-size: 18px;
+            font-weight: 500;
+            line-height: 1.5;
+        }
+        
+        .yes-option .hidden-text p {
+            color: var(--accent);
+        }
+        
+        .no-option .hidden-text p {
+            color: var(--success);
+        }
+        
+        .option.active {
+            background: rgba(255, 255, 255, 0.15);
+        }
+        
+        .option.active .hidden-text {
+            max-height: 200px;
+        }
+        
+        .option.active i {
+            transform: rotate(90deg);
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            font-size: 16px;
+            opacity: 0.8;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 10px;
+        }
+        
+        .social-links a {
+            color: var(--text);
+            font-size: 20px;
+            transition: all 0.3s ease;
+        }
+        
+        .social-links a:hover {
+            color: var(--accent);
+            transform: translateY(-3px);
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 30px 20px;
+            }
+            
+            h1 {
+                font-size: 28px;
+            }
+            
+            .question {
+                font-size: 20px;
+            }
+            
+            .option {
+                padding: 15px 20px;
+                font-size: 16px;
+            }
+            
+            .instruction {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 24px;
+            }
+            
+            .subtitle {
+                font-size: 16px;
+            }
+            
+            .question {
+                font-size: 18px;
+            }
+            
+            .option {
+                padding: 12px 15px;
+                font-size: 15px;
+            }
+            
+            .hidden-text p {
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <i class="fas fa-crosshairs"></i>
+            </div>
+            <h1>Blood Strike Skills Assessment</h1>
+            <p class="subtitle">Evalúa tus habilidades en el juego y descubre la verdad sobre tu nivel</p>
+            
+            <div class="instruction">
+                <i class="fas fa-hand-point-down"></i>
+                <p>Selecciona una opción para revelar el veredicto</p>
+            </div>
+        </header>
+        
+        <div class="question-card">
+            <p class="question">¿Consideras que sos buena en el Blood Strike?</p>
+            
+            <div class="options">
+                <div class="option yes-option">
+                    <i class="fas fa-chevron-right"></i>
+                    <div class="option-content">
+                        <div class="option-text">Sí, o masomenos pero algo sé</div>
+                        <div class="hidden-text">
+                            <p>Mentira, vivi, sos re mala 🗣️</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="option no-option">
+                    <i class="fas fa-chevron-right"></i>
+                    <div class="option-content">
+                        <div class="option-text">No, soy re mala</div>
+                        <div class="hidden-text">
+                            <p>Ya era momento de aceptar</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>Jeanx Skrx Code 2025 ©</p>
+            <div class="social-links">
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-discord"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const options = document.querySelectorAll('.option');
+            
+            options.forEach(option => {
+                option.addEventListener('click', function() {
+                    // Cerrar cualquier opción abierta
+                    options.forEach(opt => {
+                        if (opt !== this) {
+                            opt.classList.remove('active');
+                        }
+                    });
+                    
+                    // Abrir/cerrar la opción clickeada
+                    this.classList.toggle('active');
+                });
+            });
+            
+            // Efecto de escritura para el título
+            const title = document.querySelector('h1');
+            const originalText = title.textContent;
+            title.textContent = '';
+            let i = 0;
+            
+            function typeWriter() {
+                if (i < originalText.length) {
+                    title.textContent += originalText.charAt(i);
+                    i++;
+                    setTimeout(typeWriter, 80);
+                }
+            }
+            
+            setTimeout(typeWriter, 1000);
+        });
+    </script>
+</body>
+</html>
